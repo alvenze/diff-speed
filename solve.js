@@ -243,6 +243,9 @@ function patch(oldLines, newLines, runs, n, m) {
 
 /** makefun-diff 1.0.0's answer for one case's input. */
 export function run(input) {
+  if (input === null || typeof input !== 'object' || typeof input.old !== 'string' || typeof input.new !== 'string') {
+    throw new TypeError('makefun-diff: the input is { old, new }, two strings');
+  }
   const oldLines = tokenize(input.old);
   const newLines = tokenize(input.new);
   const n = oldLines.length;
